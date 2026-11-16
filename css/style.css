@@ -1,0 +1,12 @@
+/* Grosse Countdown-Anzeige */
+.countdown {
+    font-size: 5rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* Log scrollt, statt die Seite endlos zu verlängern */
+.log {
+    max-height: 200px;
+    overflow-y: auto;
+}

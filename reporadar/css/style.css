@@ -1,0 +1,44 @@
+body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+.card {
+  background-color: #111827;
+  border-color: #1f2937;
+}
+
+.card-header {
+  background-color: #1f2937;
+  border-color: #1f2937;
+  color: #e2e8f0;
+}
+
+.list-group-item {
+  background-color: #111827;
+  color: #e2e8f0;
+  border-color: #1f2937;
+}
+
+.list-group-item a {
+  color: #60a5fa;
+}
+
+.repo-item {
+  cursor: pointer;
+}
+
+.repo-item:hover {
+  background-color: #1f2937;
+}
+
+.list-group-item.active {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.text-muted,
+.form-text {
+  color: #94a3b8 !important;
+}
