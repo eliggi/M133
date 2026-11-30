@@ -12,6 +12,7 @@ $(function () {
 
     function loadRepos(username) {
         $("#status").empty();
+        showLoading("#repoList");
         $.get(githubApiUrl + "users/" + username + "/repos")
             .done(function (data) {
                 console.log("Repositories:", data);
@@ -28,10 +29,12 @@ $(function () {
             .fail(function (xhr, textStatus, errorThrown) {
                 console.error("Error fetching repositories:", textStatus, errorThrown);
                 showError("Fehler beim Laden der Repositories: " + getErrorMesssage(xhr));
+                $("#repoList").empty();
             });
     }
 
     function loadPRs(username, repoName) {
+        showLoading("#prList");
         $.get(githubApiUrl +"repos/" + username + "/"+ repoName + "/pulls")
             .done(function (data) {
                 console.log("Pull Requests:", data);
@@ -44,10 +47,12 @@ $(function () {
             .fail(function (xhr, textStatus, errorThrown) {
                 console.error("Error fetching pull requests:", textStatus, errorThrown);
                 showError("Fehler beim Laden der Pull Requests: " + getErrorMesssage(xhr));
+                $("#prList").empty();
             });
     }
 
     function loadCommits(username, repoName) {
+        showLoading("#commitList");
         $.get(githubApiUrl + "repos/" + username + "/" + repoName + "/commits")
             .done(function (data) {
                 console.log("Commits:", data);
@@ -60,6 +65,7 @@ $(function () {
             .fail(function (xhr, textStatus, errorThrown) {
                 console.error("Error fetching commits:", textStatus, errorThrown);
                 showError("Fehler beim Laden der Commits: " + getErrorMesssage(xhr));
+                $("#commitList").empty();
             });
     }
 
@@ -81,4 +87,11 @@ $(function () {
         }
     }
 
+    function showLoading(listId){
+        $(listId).empty();
+        const loadingItem = $("<div>", {class: "list-group-item", text: "Lade Daten..."});
+        const spinner = $("<span>", {class: "spinner-border spinner-border-sm ms-2", role: "status", "aria-hidden": "true"});
+        $(listId).append(loadingItem.prepend(spinner));
+
+    }
 });
