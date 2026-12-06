@@ -1,7 +1,7 @@
 const githubApiUrl = "https://api.github.com/";
-const githubApiUrlUser = githubApiUrl + "users/" + username + "/repos";
-const githubApiUrlPr = githubApiUrl +"repos/" + username + "/"+ repoName + "/pulls";
-const githubApiUrlCommits = githubApiUrl + "repos/" + username + "/" + repoName + "/commits";
+const githubApiUrlUser = (username) => githubApiUrl + "users/" + username + "/repos";
+const githubApiUrlPr = (username, repoName) => githubApiUrl + "repos/" + username + "/" + repoName + "/pulls";
+const githubApiUrlCommits = (username, repoName) => githubApiUrl + "repos/" + username + "/" + repoName + "/commits";
 
 $(function () {
     console.log("jQuery is ready!");
@@ -16,7 +16,7 @@ $(function () {
     function loadRepos(username) {
         $("#status").empty();
         showLoading("#repoList");
-        $.get(githubApiUrlUser)
+        $.get(githubApiUrlUser(username))
             .done(function (data) {
                 console.log("Repositories:", data);
                 $("#repoList").empty();
@@ -38,7 +38,7 @@ $(function () {
 
     function loadPRs(username, repoName) {
         showLoading("#prList");
-        $.get(githubApiUrlPr)
+        $.get(githubApiUrlPr(username, repoName))
             .done(function (data) {
                 console.log("Pull Requests:", data);
                 $("#prList").empty();
@@ -56,7 +56,7 @@ $(function () {
 
     function loadCommits(username, repoName) {
         showLoading("#commitList");
-        $.get(githubApiUrlCommits)
+        $.get(githubApiUrlCommits(username, repoName))
             .done(function (data) {
                 console.log("Commits:", data);
                 $("#commitList").empty();
