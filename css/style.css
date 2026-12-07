@@ -1,12 +1,6 @@
-/* Grosse Countdown-Anzeige */
-.countdown {
-    font-size: 5rem;
-    font-weight: bold;
-    line-height: 1;
-}
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
 
-/* Log scrollt, statt die Seite endlos zu verlängern */
-.log {
-    max-height: 200px;
-    overflow-y: auto;
+body{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
 }
