@@ -6,10 +6,16 @@ const githubApiUrlCommits = (username, repoName) => githubApiUrl + "repos/" + us
 $(function () {
     console.log("jQuery is ready!");
 
+    const lastUsername = localStorage.getItem("lastUsername");
+    if (lastUsername) {
+        $("#username").val(lastUsername);
+    }
+
     $("#userForm").on("submit", function (e) {
         e.preventDefault();
         const username = $("#username").val().trim();
         console.log("Username:", username);
+        localStorage.setItem("lastUsername", username);
         loadRepos(username);
     });
 
@@ -21,11 +27,21 @@ $(function () {
                 console.log("Repositories:", data);
                 $("#repoList").empty();
                 data.forEach(function (repo) {
-                    const listRepo = $("<button>", {type: "button", text: repo.name, class: "list-group-item list-group-item-action"}).on("click", function () {
+                    const listRepo = $("<div>", {class: "list-group-item list-group-item-action d-flex align-items-center p-0"});
+                    const selectButton = $("<button>", {type: "button", text: repo.name, class: "btn flex-grow-1 text-start border-0 py-2 px-3"}).on("click", function () {
                         $("#status").empty();
                         loadPRs(username, repo.name);
                         loadCommits(username, repo.name);
                     });
+                    const githubLink = $("<a>", {
+                        href: repo.html_url,
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        text: "→",
+                        class: "btn btn-sm btn-outline-secondary me-2",
+                        "aria-label": "Repository " + repo.name + " auf GitHub öffnen"
+                    });
+                    listRepo.append(selectButton, githubLink);
                     $("#repoList").append(listRepo);
                 });
             })
