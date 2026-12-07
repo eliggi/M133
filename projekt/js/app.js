@@ -71,7 +71,7 @@ $(function () {
 
                 data.forEach(function (pr) {
                     const listPR = $("<a>", {href: pr.html_url, text: pr.title + " (" + pr.head.ref + " -> " + pr.base.ref + ")", target: "_blank", class: "list-group-item list-group-item-action"});
-                    $("#prList").append(listPR);
+                    $("#prList").append(listPR.hide().fadeIn(1000));
                 });
             })
             .fail(function (xhr, textStatus, errorThrown) {
@@ -95,7 +95,7 @@ $(function () {
 
                 data.forEach(function (commit) {
                     const listCommit = $("<a>", {href: commit.html_url, text: commit.commit.message, target: "_blank", class: "list-group-item list-group-item-action"});
-                    $("#commitList").append(listCommit);
+                    $("#commitList").append(listCommit.hide().fadeIn(1000));
                 });
             })
             .fail(function (xhr, textStatus, errorThrown) {
