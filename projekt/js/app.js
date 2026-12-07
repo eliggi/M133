@@ -1,5 +1,5 @@
 const githubApiUrl = "https://api.github.com/";
-const githubApiUrlUser = (username) => githubApiUrl + "users/" + username + "/repos";
+const githubApiUrlRepo = (username) => githubApiUrl + "users/" + username + "/repos";
 const githubApiUrlPr = (username, repoName) => githubApiUrl + "repos/" + username + "/" + repoName + "/pulls";
 const githubApiUrlCommits = (username, repoName) => githubApiUrl + "repos/" + username + "/" + repoName + "/commits";
 
@@ -22,10 +22,16 @@ $(function () {
     function loadRepos(username) {
         $("#status").empty();
         showLoading("#repoList");
-        $.get(githubApiUrlUser(username))
+        $.get(githubApiUrlRepo(username))
             .done(function (data) {
                 console.log("Repositories:", data);
                 $("#repoList").empty();
+
+                if (data.length === 0) {
+                    showEmpty("#repoList", "Keine Repositories gefunden.");
+                    return;
+                }
+                
                 data.forEach(function (repo) {
                     const listRepo = $("<div>", {class: "list-group-item list-group-item-action d-flex align-items-center p-0"});
                     const selectButton = $("<button>", {type: "button", text: repo.name, class: "btn flex-grow-1 text-start border-0 py-2 px-3"}).on("click", function () {
@@ -36,7 +42,6 @@ $(function () {
                     const githubLink = $("<a>", {
                         href: repo.html_url,
                         target: "_blank",
-                        rel: "noopener noreferrer",
                         text: "→",
                         class: "btn btn-sm btn-outline-secondary me-2",
                         "aria-label": "Repository " + repo.name + " auf GitHub öffnen"
@@ -58,6 +63,12 @@ $(function () {
             .done(function (data) {
                 console.log("Pull Requests:", data);
                 $("#prList").empty();
+
+                if (data.length === 0) {
+                    showEmpty("#prList", "Keine offenen Pull Requests gefunden.");
+                    return;
+                }
+
                 data.forEach(function (pr) {
                     const listPR = $("<a>", {href: pr.html_url, text: pr.title + " (" + pr.head.ref + " -> " + pr.base.ref + ")", target: "_blank", class: "list-group-item list-group-item-action"});
                     $("#prList").append(listPR);
@@ -76,6 +87,12 @@ $(function () {
             .done(function (data) {
                 console.log("Commits:", data);
                 $("#commitList").empty();
+
+                if (data.length === 0) {
+                    showEmpty("#commitList", "Keine Commits gefunden.");
+                    return;
+                }
+
                 data.forEach(function (commit) {
                     const listCommit = $("<a>", {href: commit.html_url, text: commit.commit.message, target: "_blank", class: "list-group-item list-group-item-action"});
                     $("#commitList").append(listCommit);
@@ -101,6 +118,8 @@ $(function () {
             return "API Rate Limit erreicht. Bitte versuchen Sie es später erneut.";
         } else if (xhr.status === 0) {
             return "Keine Verbindung zu Github."
+        } else if (xhr.status === 409) {
+            return "Dieses Repository ist leer.";
         } else {
             return "Unbekannter Fehler";
         }
@@ -113,4 +132,10 @@ $(function () {
         $(listId).append(loadingItem.prepend(spinner));
 
     }
+
+    function showEmpty(listId, message){
+        const emptyItem = $("<div>", {class: "list-group-item text-muted", text: message});
+        $(listId).append(emptyItem);
+    }
+
 });
